@@ -2,7 +2,7 @@
 
 Are India's richer and poorer states moving closer together, or further apart?
 
-I wanted to find out using real data, so I took the Reserve Bank of India's state-wise per capita income table and tracked inequality year by year from 2001-02 to 2024-25. This is a student project by Nachiket Talekar, built in Python.
+I wanted to find out using real data, so I took the Reserve Bank of India's state-wise per capita income table and tracked inequality year by year from 2001-02 to 2024-25. 
 
 ## What I found
 
