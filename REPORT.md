@@ -2,13 +2,13 @@
 ### Are India's richer and poorer states converging? Evidence from per-capita NSDP, 2001-02 to 2024-25
 
 **Data:** RBI Handbook of Statistics on Indian States, Table 10, Per Capita Net State Domestic Product, state-wise, at constant prices (₹). Source: National Statistics Office. Original workbook kept unedited in `data/raw/`.
-**Code:** `build_data.py` reads the workbook, `analysis.py` produces every number and figure below.
+**Code:** `build_data.py` reads the workbook; `analysis.py` produces every number and figure below.
 
 ---
 
 ## 1. Headline findings
 
-1. **The gap is widening, not closing.** Across the 17 major states, the Gini coefficient rises from 0.194 in 2001-02 to 0.254 in 2024-25. The spread of log income rises from 0.395 to 0.503 and the top-5 to bottom-5 income ratio rises from 2.4 to 3.1. Every measure moves the same way.
+1. **The gap is widening, not closing.** Across the 17 major states, the Gini coefficient rises from 0.194 in 2001-02 to 0.254 in 2024-25. The spread of log income rises from 0.395 to 0.503, and the top-5 to bottom-5 income ratio rises from 2.4 to 3.1. Every measure moves the same way in the spliced 17-state series.
 2. **There is no sign of catch-up.** States that started poor did not grow faster than states that started rich. The test slope is positive (+0.78) and not statistically different from zero, so the data show no convergence.
 3. **The same states stay at the bottom.** Bihar, Jharkhand, Madhya Pradesh and Uttar Pradesh are in the bottom five in both 2001-02 and 2024-25. Haryana, Karnataka and Maharashtra stay in the top five. The Spearman rank correlation between the two years is 0.83.
 4. **Bihar is running to stand still.** Its income has stayed at roughly one third of the All-India figure (33% in 2001-02, 32% in 2024-25). It grew 5.1% a year, which is close to the national median of 5.0%, but from so low a base that the rupee gap with Gujarat grew about 6.4 times.
@@ -36,7 +36,7 @@
 | 2004-05 | 2004-05 → 2011-12 | 0.205 → 0.239 | +0.0041 | 0.003 |
 | 2011-12 | 2011-12 → 2024-25 | 0.227 → 0.254 | +0.0020 | < 0.001 |
 
-All three series point the same direction, and the two longer ones are statistically clear. This matters because each series stands on its own, so the result does not depend on the splicing.
+All three series point in the same direction, and the two longer ones show large, consistent rises (p-values are indicative only; see §6). This matters because each series stands on its own, so the result does not depend on the splicing.
 
 **Spliced 2001-02 to 2024-25, Major 17**
 
@@ -58,15 +58,15 @@ All three series point the same direction, and the two longer ones are statistic
 | Broad 28 excluding Goa and Sikkim | 0.171 → 0.237 | 0.343 → 0.451 |
 | First 11 (screenshot set) | 0.304 → 0.312 | 0.570 → 0.590 |
 
-In every sample the Gini and the log-spread rise. The one exception is the CV in the Broad 28 sample, which stays flat (0.520 → 0.520), and in the First 11 sample, where it falls. In both cases the cause is Goa. Its per-capita income dropped from ₹259k to ₹188k between 2011-12 and 2013-14 and then grew slowest of any state, which pulls down the CV, a measure that is very sensitive to a single outlier. **Where one extreme state is removed or the sample is larger, the widening shows up clearly.** The first draft of this report used only the first 11 columns, where Goa's weight hid part of the widening.
+In every sample, the Gini and the log-spread rise. The one exception is the CV in the Broad 28 sample, which stays flat (0.520 → 0.520), and in the First 11 sample, where it falls. In both cases, the cause is Goa. Its per-capita income dropped from ₹259k to ₹188k between 2011-12 and 2013-14 and then grew slowest of any state, which pulls down the CV, a measure that is very sensitive to a single outlier. **Where one extreme state is removed, or the sample is larger, the widening shows up clearly.** The first draft of this report used only the first 11 columns, where Goa's weight hid part of the widening.
 
 *Figures: `figures/01_inequality_by_base.png`, `figures/02_spliced_inequality.png`.*
 
-## 4. Why do Goa, Gujarat and Haryana stay on top?
+## 4. Why do Goa, Gujarat and Haryana lead?
 
 The table gives levels and growth, not causes. The points below are **hypotheses consistent with the data, backed by general development knowledge, not tested here**.
 
-- **Goa: a small, narrow economy.** At ₹342k in 2024-25 it is more than 9 times Bihar's level. A very small population with tourism, mining and high-value services produces a high per-capita figure. It is high but *not pulling away*: it grew only 4.2% a year (23rd of 28), and fell from 383% to 299% of the All-India figure. Its swings (₹259k → ₹188k → ₹279k between 2011-12 and 2015-16) are typical of a small, narrowly based economy, and the dip coincides with the period of mining disruption, which is worth checking against state sources. The Goa to Bihar ratio actually *narrowed* (11.5 → 9.4).
+- **Goa: a small, narrow economy.** At ₹342k in 2024-25, it is more than 9 times Bihar's level. A very small population with tourism, mining and high-value services produces a high per-capita figure. It is high but *not pulling away*: it grew only 4.2% a year (23rd of 28), and fell from 383% to 299% of the All-India figure. Its swings (₹259k → ₹188k → ₹279k between 2011-12 and 2015-16) are typical of a small, narrowly based economy, and the dip coincides with the period of mining disruption, which is worth checking against state sources. The Goa to Bihar ratio actually *narrowed* (11.5 → 9.4).
 - **Gujarat: sustained fast growth.** It had the fastest growth of the first 11 states in every series (8.7%, 8.5%, 7.0%), and 7.6% overall. It started mid-pack at ₹38.6k, below Haryana and Himachal Pradesh, and its income rose 5.4 times. The data are consistent with an industrial and trade-led growth model.
 - **Haryana: high base, steady growth.** It started at ₹54.5k, grew 5.7% a year (9th of 28) and stayed between roughly 155% and 180% of the All-India figure. Proximity to the Delhi region and a manufacturing and services mix are the usual explanations.
 - **Other leaders pulled ahead too.** Tamil Nadu (121% → 172% of All-India) and Karnataka (147% → 182%) both gained, so divergence is not just a Gujarat story.
@@ -106,7 +106,7 @@ The table gives levels and growth, not causes. The points below are **hypotheses
 
 ## 7. Conclusion
 
-Over about two decades the data do **not** support a story of poorer states catching up. Inequality across the 17 major states has risen on every measure and in every base series, the bottom and top of the ranking are largely unchanged, and the absolute rupee gap between rich and poor states has widened several-fold. Gujarat, Tamil Nadu and Karnataka pulled further ahead, while Bihar kept pace with the national median but could not close the gap and Chhattisgarh, Uttar Pradesh, Madhya Pradesh and Jharkhand lost ground. Goa remains the richest state but its relative lead has narrowed.
+Over about two decades the data do **not** support a story of poorer states catching up. Inequality across the 17 major states has risen on every measure in the spliced series and in all three base series (the one exception is CV in the smaller first-11-states sample, where Goa's weak growth pulls it down); the bottom and top of the ranking are largely unchanged, and the absolute rupee gap between rich and poor states has widened several-fold. Gujarat, Tamil Nadu and Karnataka pulled further ahead, while Bihar kept pace with the national median but could not close the gap, and Chhattisgarh, Uttar Pradesh, Madhya Pradesh and Jharkhand lost ground. Goa remains the richest state, but its relative lead has narrowed.
 
 ## 8. Suggested extensions
 
